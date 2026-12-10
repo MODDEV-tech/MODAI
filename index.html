@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Babalaro Abdulsamad Opeyemi | Aspiring AI Engineer</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121931;
+      --surface-2: #182242;
+      --text: #eef2ff;
+      --muted: #a5b4fc;
+      --muted-soft: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --border: rgba(148, 163, 184, 0.18);
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --badge-text: #7dd3fc;
+      --max-w: 1020px;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 35%),
+        radial-gradient(circle at top left, rgba(129, 140, 248, 0.14), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 32, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.4px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.94rem;
+      color: var(--muted-soft);
+      overflow-x: auto;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 72px 0 56px;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, rgba(18, 25, 49, 0.95), rgba(24, 34, 66, 0.85));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 40px 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--muted-soft);
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #07101f;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    section {
+      padding: 44px 0;
+    }
+
+    .section-header {
+      margin-bottom: 22px;
+    }
+
+    .section-tag {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted-soft);
+      font-size: 0.96rem;
+    }
+
+    .skills-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skills-list li {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .strengths-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .strength-chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .practice-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.16);
+      color: #c7d2fe;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    .disclaimer {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--muted-soft);
+      font-size: 0.9rem;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .contact-value {
+      font-size: 1rem;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted-soft);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding-top: 44px;
+      }
+
+      .hero-card {
+        padding: 28px 20px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 14px;
+        font-size: 0.86rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">BABALARO<span>.AI</span></a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About Me</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Practice Work</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <span class="pill">Aspiring AI Engineer</span>
+          <h1>Babalaro Abdulsamad Opeyemi</h1>
+          <p class="hero-sub">
+            I am a Computer Science student with a strong interest in Artificial Intelligence, Python programming,
+            and Machine Learning. I am building my foundational programming knowledge and problem-solving skills,
+            and I am eager to gain practical experience, develop useful projects, and grow toward a career in AI engineering.
+          </p>
+          <div class="btn-row">
+            <a href="#projects" class="btn btn-primary">View My Practice Work</a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">About Me</span>
+          <h2>My Profile &amp; Career Objective</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Who I Am</h3>
+            <p>
+              I am a Computer Science student focused on learning Artificial Intelligence, Python programming, and
+              Machine Learning. Every day, I work on strengthening my core programming logic, exploring data handling,
+              and turning beginner concepts into hands-on code.
+            </p>
+          </article>
+          <article class="card">
+            <h3>My Career Objective</h3>
+            <p>
+              My goal is to develop into a competent AI Engineer by strengthening my skills in Python, data analysis,
+              and Machine Learning, building practical projects, and applying technology to solve real-world problems.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Capabilities</span>
+          <h2>My Technical Skills &amp; Core Strengths</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Technical Skills &amp; Areas I Am Learning</h3>
+            <ul class="skills-list">
+              <li>Python programming &mdash; beginner / currently learning</li>
+              <li>Artificial Intelligence and Machine Learning &mdash; foundational learning</li>
+              <li>Programming fundamentals and logical problem-solving</li>
+              <li>Basic data handling and analysis &mdash; developing my knowledge</li>
+              <li>Computer science fundamentals</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>My Core Strengths</h3>
+            <p>
+              Alongside my technical learning, these are the personal strengths I bring to my studies, projects, and teamwork:
+            </p>
+            <div class="strengths-wrap">
+              <span class="strength-chip">Problem-solving</span>
+              <span class="strength-chip">Analytical thinking</span>
+              <span class="strength-chip">Communication</span>
+              <span class="strength-chip">Teamwork</span>
+              <span class="strength-chip">Adaptability</span>
+              <span class="strength-chip">Willingness to learn</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Beginner Projects</span>
+          <h2>My Practice Work</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <div class="project-top">
+              <h3>Python Calculator</h3>
+              <span class="practice-badge">Practice Work</span>
+            </div>
+            <p>
+              A practice project I built focusing on variables, functions, and basic arithmetic operations.
+            </p>
+            <a href="https://github.com/yourusername/python-calculator" target="_blank" rel="noopener noreferrer" class="project-link">
+              GitHub Repository &rarr;
+            </a>
+          </article>
+
+          <article class="card">
+            <div class="project-top">
+              <h3>Student Performance Data Analysis</h3>
+              <span class="practice-badge">Practice Work</span>
+            </div>
+            <p>
+              An introductory practice exercise where I worked on organizing sample student data and identifying simple patterns.
+            </p>
+            <a href="https://github.com/yourusername/student-performance-analysis" target="_blank" rel="noopener noreferrer" class="project-link">
+              GitHub Repository &rarr;
+            </a>
+          </article>
+
+          <article class="card">
+            <div class="project-top">
+              <h3>Simple Python Chatbot</h3>
+              <span class="practice-badge">Practice Work</span>
+            </div>
+            <p>
+              A beginner exercise I created to explore user input, conditional statements, and automated text responses.
+            </p>
+            <a href="https://github.com/yourusername/simple-python-chatbot" target="_blank" rel="noopener noreferrer" class="project-link">
+              GitHub Repository &rarr;
+            </a>
+          </article>
+
+          <article class="card">
+            <div class="project-top">
+              <h3>Basic Machine Learning Prediction</h3>
+              <span class="practice-badge">Practice Work</span>
+            </div>
+            <p>
+              A learning project where I explored how a simple model can use sample data to make predictions.
+            </p>
+            <a href="https://github.com/yourusername/basic-ml-prediction" target="_blank" rel="noopener noreferrer" class="project-link">
+              GitHub Repository &rarr;
+            </a>
+          </article>
+        </div>
+
+        <div class="disclaimer">
+          <strong>Note:</strong> These project entries represent my beginner practice work rather than verified
+          professional experience. I plan to update them as I complete and demonstrate each project.
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Academic Background</span>
+          <h2>My Education</h2>
+        </div>
+        <article class="card">
+          <h3>Computer Science</h3>
+          <p>Institution and study dates: To be added</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Get In Touch</span>
+          <h2>Contact Me</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card contact-item">
+            <span class="contact-label">Email Me</span>
+            <a href="mailto:abdusamad54323@gmail.com" class="contact-value">abdusamad54323@gmail.com</a>
+          </article>
+          <article class="card contact-item">
+            <span class="contact-label">Call or Message Me</span>
+            <a href="tel:09042824366" class="contact-value">09042824366</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Babalaro Abdulsamad Opeyemi. Built as my personal portfolio for GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
